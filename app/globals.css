@@ -1,26 +1,53 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/theme.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-editorial: var(--color-editorial);
+  --color-headlight: var(--color-headlight);
+  --color-beam: var(--color-beam);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-body);
+  font-family: var(--font-family-sans);
+  overflow-x: clip;
+}
+
+@keyframes split-flap-tick {
+  0% {
+    transform: translateY(-38%) scaleY(0.82);
+    opacity: 0.55;
+  }
+  55% {
+    transform: translateY(8%) scaleY(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+.split-flap-char-tick {
+  animation: split-flap-tick var(--duration-flap) var(--ease-mechanical) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-flap-char-tick {
+    animation: none !important;
+  }
 }
